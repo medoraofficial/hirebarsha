@@ -1,0 +1,12 @@
+import { useState } from 'react';
+import { X, ArrowRight, Check } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog';
+import type { Skill } from '@/constants/content';
+import { useLanguage } from '@/hooks/useLanguage';
+interface Props {skill:Skill|null;onClose:()=>void;}
+export default function SkillPanel({skill,onClose}:Props){
+ const [show,setShow]=useState(false);const {t}=useLanguage();
+ return <Dialog open={!!skill} onOpenChange={open=>{if(!open){onClose();setShow(false);}}}><DialogContent className="!max-w-4xl !p-0 !bg-background !border-border overflow-y-auto max-h-[90vh] !rounded-xl [&>button]:hidden">{skill&&<><div className="relative h-60 sm:h-72"><img src={skill.image} alt="" className="w-full h-full object-cover"/><div className="poster-shade"/><button onClick={onClose} className="icon-btn absolute top-4 right-4 bg-background" aria-label={t('Close skill details')}><X/></button><div className="absolute bottom-6 left-6 sm:left-10"><p className="eyebrow text-primary mb-2">{t('Skill original · Learning collection')}</p><DialogTitle className="display text-5xl">{skill.title}</DialogTitle></div></div><div className="px-6 sm:px-10 pb-10"><DialogDescription className="detail-copy text-base">{t(skill.explanation)}</DialogDescription><h3 className="text-lg font-semibold mt-6 mb-3">{t('Practical applications')}</h3><ul className="space-y-3 text-subtle">{skill.uses.map(use=><li key={use} className="flex gap-3"><Check size={18} className="text-primary shrink-0"/>{t(use)}</li>)}</ul><div className="glass-panel p-5 mt-7"><p className="eyebrow text-subtle mb-3">{t('Interactive learning example')}</p><button className="btn btn-secondary" onClick={()=>setShow(!show)}>{t(show?'Hide example':'Reveal an example')}<ArrowRight size={16}/></button>{show&&<motion.pre initial={{opacity:0}} animate={{opacity:1}} className="mt-4 whitespace-pre-wrap text-sm leading-relaxed text-foreground font-mono">{t(skill.example)}</motion.pre>}</div><p className="detail-copy text-sm mt-5">{t("This skill is listed in Barsha's course topics. Examples explain concepts; they do not claim professional project experience.")}</p>{['Power BI','SQL','Advanced Excel','Microsoft Excel'].includes(skill.title)&&<Link to="/lab" onClick={onClose} className="inline-flex items-center gap-2 text-primary mt-5 min-h-11">{t('Try the interactive Data Lab')}<ArrowRight size={18}/></Link>}</div></>}</DialogContent></Dialog>;
+}

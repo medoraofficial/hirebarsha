@@ -1,0 +1,2 @@
+import type { Config } from 'tailwindcss';
+export default { content: ['./index.html', './src/**/*.{ts,tsx}'], theme: { extend: { colors: { background: 'hsl(var(--background))', foreground: 'hsl(var(--foreground))', primary: 'hsl(var(--primary))', muted: 'hsl(var(--muted))', subtle: 'hsl(var(--subtle))', border: 'hsl(var(--border))', surface: 'hsl(var(--surface))' }, fontFamily: { sans: ['Inter', 'sans-serif'], display: ['Bebas Neue', 'sans-serif'] } } }, plugins: [] } satisfies Config;
